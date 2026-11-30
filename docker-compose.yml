@@ -24,17 +24,12 @@ services:
       - app_network
     restart: on-failure:5
     # Resource limits - CPU and Memory controls
-    mem_limit: 2g                    # Hard memory limit: 2GB
-    mem_reservation: 512m            # Soft memory limit: 512MB
-    cpus: 1.0                        # CPU quota: 1 core
-    cpu_shares: 1024                 # CPU weight (default priority)
-    pids_limit: 200                  # Max processes: 200
-    # Deploy section for Docker Swarm/Compose v3 compatibility
     deploy:
       resources:
         limits:
           cpus: '1.0'                # Max 1 CPU core
           memory: 2048M              # Max 2GB RAM
+          pids: 200                  # Max processes: 200
         reservations:
           cpus: '0.5'                # Reserve 0.5 CPU
           memory: 512M               # Reserve 512MB RAM
