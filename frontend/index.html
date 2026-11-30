@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puriyum Kural - a voice that understands you</title>
+<meta name="description" content="Speak in your own way. Puriyum Kural understands you, confirms, and says it clearly to your family.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236D28D9'/%3E%3Cpath d='M9 16v0M13 11v10M17 8v16M21 12v8M25 15v2' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div id="splash" role="presentation">
+  <video id="splashVideo" muted playsinline preload="auto" src="/assets/intro.mp4"></video>
+  <div class="splash-fallback" id="splashFallback"><div class="brandmark split" data-fx="scatter" data-text="PURIYUM KURAL"></div></div>
+  <button class="splash-skip" id="splashSkip" type="button">Tap to skip</button>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="Puriyum Kural home"><span class="brand-mark"></span><span class="brand-name">PURIYUM KURAL</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#home" data-view="home">Home</a>
+    <a href="#speak" data-view="speak">Phone</a>
+    <a href="#teach" data-view="teach">Teach more</a>
+    <a href="#free" data-view="free">Free speech</a>
+    <a href="#evaluation" data-view="evaluation">Evaluation</a>
+  </nav>
+  <label class="lang"><span class="sr">Language</span>
+    <select id="langSel" aria-label="Language">
+      <option value="english">English</option><option value="tamil">தமிழ்</option><option value="hindi">हिन्दी</option>
+    </select>
+  </label>
+</header>
+
+<main id="main">
+  <!-- HOME -->
+  <section class="view" id="view-home">
+    <div class="hero-wrap"><div class="hero">
+      <p class="kicker">INDIA RUNS ON VOICE &middot; PROTOTYPE</p>
+      <h1 class="split hero-title" data-fx="scatter" data-text="PURIYUM KURAL" aria-label="Puriyum Kural"></h1>
+      <p class="tamil-title">புரியும் குரல்</p>
+      <p class="tagline">A voice that understands <em>you</em>. Speak in your own way and be heard clearly.</p>
+      <div class="cta">
+        <a class="btn primary" href="#speak">START</a>
+        <a class="btn ghost" href="#how">HOW IT WORKS</a>
+      </div>
+      <p class="scroll-hint">SCROLL</p>
+    </div>
+    <div class="waves" id="waves" aria-hidden="true"></div></div>
+
+    <div class="band dark" id="how">
+      <div class="wrap">
+        <h2 class="split zoom" data-fx="zoom" data-text="Speak. Confirm. Be understood."></h2>
+        <div class="steps">
+          <article class="step-card"><i data-ico="mic"></i><h3>1 &middot; Speak</h3><p>Say whatever you need, in your own way. Tamil, Hindi or English.</p></article>
+          <article class="step-card"><i data-ico="brain"></i><h3>2 &middot; Understand</h3><p>A personal model, built from your own voice, guesses what you mean.</p></article>
+          <article class="step-card"><i data-ico="check"></i><h3>3 &middot; Confirm</h3><p>You see the meaning in plain words. Nothing happens until you say yes.</p></article>
+          <article class="step-card"><i data-ico="phone"></i><h3>4 &middot; Be heard</h3><p>A clear voice says it aloud, or calls your son, doctor or shop.</p></article>
+        </div>
+        <p class="cta center"><a class="btn primary" href="#speak">TRY IT NOW</a></p>
+      </div>
+    </div>
+
+    <footer class="foot"><span>PURIYUM KURAL</span><span>Prototype for India Runs on Voice</span></footer>
+  </section>
+
+  <!-- SPEAK -->
+  <section class="view app" id="view-speak" hidden>
+    <div id="stage" class="stage" aria-live="polite"></div>
+  </section>
+
+  <!-- TEACH -->
+  <section class="view app" id="view-teach" hidden>
+    <div class="app-head"><h2 class="split page-title" data-fx="zoom" data-text="Teach more"></h2></div>
+    <p class="sub">Optional. Add more examples of a sentence in your own voice. The app also learns by itself from every sentence you confirm.</p>
+    <div id="teachBox"></div>
+  </section>
+
+  <!-- FREE -->
+  <section class="view app" id="view-free" hidden>
+    <div class="app-head"><h2 class="split page-title" data-fx="zoom" data-text="Free speech"></h2></div>
+    <p class="sub">Say any sentence, not only the known ones. Open-source Whisper writes it down (best effort). Edit it, then say it aloud.</p>
+    <div id="freeBox"></div>
+  </section>
+
+  <!-- EVAL -->
+  <section class="view app" id="view-evaluation" hidden>
+    <div class="app-head"><h2 class="split page-title" data-fx="zoom" data-text="Evaluation"></h2></div>
+    <div id="evalBox"></div>
+  </section>
+</main>
+
+<div id="callbox" class="call" hidden role="dialog" aria-modal="true" aria-label="Demo call"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="busy" class="busy" hidden><div class="spin"></div><p id="busyMsg">Working…</p></div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

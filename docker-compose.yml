@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    image: puriyum-kural
+    ports:
+      - "8000:8000"
+    environment:
+      - PK_DATA=/app/data
+    volumes:
+      - pk_data:/app/data
+    tmpfs:
+      - /tmp:noexec,nosuid,nodev,mode=1777
+      - /app/.cache:noexec,nosuid,nodev,uid=1000,gid=1000
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+      - seccomp:unconfined
+      - apparmor:docker-default
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    networks:
+      - app_network
+    restart: on-failure:5
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+
+networks:
+  app_network:
+    driver: bridge
+    internal: false
+
+volumes:
+  pk_data:
