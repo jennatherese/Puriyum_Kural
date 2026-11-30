@@ -23,6 +23,15 @@ services:
     networks:
       - app_network
     restart: on-failure:5
+    # Resource limits for Render/cloud deployment
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'              # Max 1 CPU core
+          memory: 2048M            # Max 2GB RAM
+        reservations:
+          cpus: '0.5'              # Reserve 0.5 CPU
+          memory: 512M             # Reserve 512MB RAM
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health')"]
       interval: 15s
